@@ -1,0 +1,390 @@
+/* ===== Colores y base ===== */
+:root {
+    --fondo: #0e1013;          /* fondo de la página */
+    --superficie: #171a1f;     /* tarjetas y carrito */
+    --superficie-2: #1f2329;   /* botones chicos y campos */
+    --borde: #2a2f36;
+    --texto: #e9ebee;
+    --apagado: #9097a1;        /* textos secundarios */
+    --acento: #2fd18b;         /* el color de detalle */
+    --acento-oscuro: #22b578;
+    --rojo: #ff6b6b;
+    color-scheme: dark;        /* campos y barras de scroll también en oscuro */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+h3 {
+    margin: 24px 0 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--apagado);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.apagado {
+    color: var(--apagado);
+    font-size: 0.9rem;
+}
+
+/* ===== Barra de arriba ===== */
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 18px 32px;
+    background: rgba(14, 16, 19, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+.punto {
+    color: var(--acento);
+}
+
+.lema {
+    color: var(--apagado);
+    font-size: 0.95rem;
+}
+
+/* ===== Distribución: productos a la izquierda, carrito a la derecha ===== */
+main {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 28px;
+    padding: 28px 32px;
+    align-items: start;
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+/* ===== Productos ===== */
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.producto {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.producto:hover {
+    transform: translateY(-3px);
+    border-color: #3a414a;
+}
+
+/* La foto: si no carga, queda el recuadro gris */
+.foto {
+    aspect-ratio: 4 / 3;
+    background: var(--superficie-2);
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.info .nombre {
+    margin: 0;
+    font-weight: 600;
+}
+
+.info .precio {
+    margin: 0 0 10px;
+    color: var(--acento);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.info button {
+    margin-top: auto;
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: var(--superficie-2);
+    color: var(--texto);
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.info button:hover {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: #06150e;
+}
+
+/* ===== Carrito ===== */
+.carrito {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 22px;
+    position: sticky;
+    top: 92px;
+}
+
+.contador {
+    min-width: 28px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--superficie-2);
+    color: var(--acento);
+    font-weight: 700;
+    text-align: center;
+}
+
+.linea {
+    display: grid;
+    grid-template-columns: 1fr auto 92px auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.linea .subtotal {
+    text-align: right;
+}
+
+.linea .cantidad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.linea .cantidad button,
+.linea .quitar {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--borde);
+    background: var(--superficie-2);
+    color: var(--texto);
+    border-radius: 8px;
+}
+
+.linea .cantidad button:hover {
+    border-color: var(--acento);
+}
+
+.linea .quitar {
+    color: var(--apagado);
+}
+
+.linea .quitar:hover {
+    color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.vacio {
+    color: var(--apagado);
+    margin: 8px 0;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 18px 0 0;
+    font-size: 1.05rem;
+    color: var(--apagado);
+}
+
+.total strong {
+    font-size: 1.6rem;
+    color: var(--texto);
+}
+
+/* ===== Pago ===== */
+.formas-pago {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Los botones de radio se ven como dos botones grandes */
+.formas-pago label {
+    position: relative;
+    padding: 11px;
+    text-align: center;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--superficie-2);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.formas-pago input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.formas-pago label:has(input:checked) {
+    border-color: var(--acento);
+    color: var(--acento);
+    background: rgba(47, 209, 139, 0.08);
+}
+
+#campo-efectivo {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--apagado);
+    font-size: 0.95rem;
+}
+
+#campo-efectivo input {
+    font: inherit;
+    padding: 11px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--superficie-2);
+    color: var(--texto);
+}
+
+#campo-efectivo input:focus {
+    outline: none;
+    border-color: var(--acento);
+}
+
+.error {
+    color: var(--rojo);
+    min-height: 1.2em;
+    font-size: 0.95rem;
+}
+
+.boton-principal {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: var(--acento);
+    color: #06150e;
+    font-size: 1.05rem;
+    font-weight: 700;
+    transition: background 0.15s;
+}
+
+.boton-principal:hover {
+    background: var(--acento-oscuro);
+}
+
+/* ===== Ticket ===== */
+.fondo-ticket {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.ventana-ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-height: 100%;
+    overflow: auto;
+}
+
+/* El ticket parece un papel de verdad */
+.papel {
+    margin: 0;
+    padding: 22px 24px;
+    background: #fbfaf6;
+    color: #1b1b1b;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.ventana-ticket .boton-principal {
+    width: auto;
+    padding: 12px 32px;
+}
+
+/* ===== Pantallas chicas (celular) ===== */
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .barra {
+        flex-direction: column;
+        gap: 2px;
+        padding: 14px 18px;
+    }
+
+    .carrito {
+        position: static;
+    }
+
+    .grilla {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}

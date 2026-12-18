@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Store</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+    <span class="logo">STORE<span class="punto">.</span></span>
+    <span class="lema">Elegí tus productos, pagá y llevate el ticket.</span>
+</header>
+
+<main>
+    <!-- Lista de productos: la llena app.js con lo que manda Java -->
+    <section>
+        <div class="titulo-seccion">
+            <h2>Productos</h2>
+            <span id="cantidad-productos" class="apagado"></span>
+        </div>
+        <div id="lista-productos" class="grilla"></div>
+    </section>
+
+    <!-- Carrito y pago -->
+    <aside class="carrito">
+        <div class="titulo-seccion">
+            <h2>Carrito</h2>
+            <span id="contador" class="contador">0</span>
+        </div>
+        <div id="carrito"></div>
+        <p class="total">Total <strong id="total">$ 0,00</strong></p>
+
+        <h3>Forma de pago</h3>
+        <div class="formas-pago">
+            <label><input type="radio" name="pago" value="EFECTIVO" checked onchange="cambiarFormaPago()"> Efectivo</label>
+            <label><input type="radio" name="pago" value="TARJETA" onchange="cambiarFormaPago()"> Tarjeta</label>
+        </div>
+
+        <div id="campo-efectivo">
+            <label for="pagado">¿Con cuánto pagás?</label>
+            <input id="pagado" type="number" min="0" step="0.01" placeholder="Por ejemplo: 1000">
+        </div>
+
+        <p id="error" class="error"></p>
+        <button class="boton-principal" onclick="pagar()">Pagar</button>
+    </aside>
+</main>
+
+<!-- El ticket: aparece cuando la compra sale bien -->
+<div id="ticket" class="fondo-ticket" hidden>
+    <div class="ventana-ticket">
+        <h2>¡Compra realizada!</h2>
+        <pre id="texto-ticket" class="papel"></pre>
+        <button class="boton-principal" onclick="nuevaCompra()">Nueva compra</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
